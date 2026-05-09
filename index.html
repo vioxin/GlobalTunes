@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Tunes - High Quality World Radio</title>
+    <meta name="description" content="Listen to high quality radio stations from around the world for free.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-earth-americas"></i>
+                <span>Global Tunes</span>
+            </div>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search stations...">
+            </div>
+
+            <div class="filter-section">
+                <h3>Top Genres</h3>
+                <ul class="genre-list" id="genreList">
+                    <li data-genre="pop" class="active">Pop</li>
+                    <li data-genre="anime">Anime</li>
+                    <li data-genre="jazz">Jazz</li>
+                    <li data-genre="classical">Classical</li>
+                    <li data-genre="lofi">Lo-Fi</li>
+                    <li data-genre="rock">Rock</li>
+                    <li data-genre="electronic">Electronic</li>
+                </ul>
+                
+                <h3 style="margin-top: 2rem;">Top Countries</h3>
+                <ul class="genre-list" id="countryList">
+                    <li data-country="jp">Japan</li>
+                    <li data-country="us">USA</li>
+                    <li data-country="kr">Korea</li>
+                    <li data-country="gb">UK</li>
+                    <li data-country="fr">France</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="currentCategoryTitle">Discover Pop</h1>
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                </div>
+            </header>
+
+            <div class="stations-grid" id="stationsGrid">
+                <!-- Station cards will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Player Bar -->
+    <div class="player-bar glass-effect">
+        <div class="now-playing">
+            <div class="station-icon" id="nowPlayingIcon">
+                <i class="fa-solid fa-music"></i>
+            </div>
+            <div class="station-info">
+                <h4 id="nowPlayingName">Select a station</h4>
+                <p id="nowPlayingTags">To start listening</p>
+            </div>
+        </div>
+        
+        <div class="player-controls">
+            <button class="control-btn" id="playBtn" disabled>
+                <i class="fa-solid fa-play"></i>
+            </button>
+            <div class="visualizer" id="visualizer">
+                <!-- visualizer bars -->
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+        </div>
+
+        <div class="volume-control">
+            <i class="fa-solid fa-volume-high" id="volumeIcon"></i>
+            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="none"></audio>
+    <script src="app.js"></script>
+</body>
+</html>
